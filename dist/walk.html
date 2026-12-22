@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123139"><title>BioLab · Лаборатория от первого лица</title><meta name="description" content="Интерактивная трёхмерная биологическая лаборатория с перемещением и экспериментами."><link rel="stylesheet" href="walk.css"></head>
+<body>
+<header class="topbar"><a href="./" class="logo"><span class="logomark">✳</span><span>BioLab<small>3D-лаборатория</small></span></a><div class="topcenter"><span class="liveDot"></span> Свободная лаборатория</div><div class="topactions"><a class="navlink pro-entry" href="pro.html">Расширенная 3D-лаборатория</a><a class="navlink" href="./">Практикум 2D/3D</a><button id="resultsBtn" class="topbtn">Журнал <strong id="progressTop">0/8</strong></button><button id="helpBtn" class="topbtn" aria-label="Управление">?</button></div></header>
+<main id="game">
+<canvas id="world" aria-label="Трёхмерное помещение лаборатории" tabindex="0"></canvas>
+<div id="labels" class="world-labels"></div>
+<div class="vignette"></div>
+<section class="taskhud" id="taskhud"><div class="taskhead"><span class="sub">ПРАКТИЧЕСКАЯ РАБОТА</span><button id="chooseMission" title="Выбрать лабораторию">Зоны ▦</button></div><h1 id="missionTitle">Световая микроскопия</h1><div class="mission-progress"><div id="missionBar"></div></div><div class="tasktext"><span class="stepnum" id="stepNum">1</span><p id="objective">Подойдите к лаборантскому столу.</p></div><div class="taskbottom"><span id="distanceText">До цели — м</span><button id="hintBtn">Подсказка</button></div></section>
+<div class="maphud"><div class="maphead"><span>План лаборатории</span><button id="mapToggle" aria-label="Свернуть или развернуть карту">−</button></div><canvas id="map" width="232" height="184" aria-label="Карта помещения и ваше положение"></canvas><div id="maplegend"><span><i></i> Вы</span><span><i class="targetdot"></i> Цель</span></div></div>
+<div id="compass" class="compass" aria-live="off"><span id="compassArrow">◆</span> <span id="compassText">Направление к цели</span></div>
+<div id="crosshair"><span></span><span></span><i></i></div>
+<div id="focusinfo" class="focusinfo" hidden><b id="focusName"></b><small id="focusDesc"></small></div>
+<div class="bottomhud">
+<div class="move-controls" aria-label="Управление перемещением"><div class="dpad"><button class="move up" data-move="forward" aria-label="Вперёд">▲<small>W</small></button><button class="move left" data-move="left" aria-label="Влево">◀<small>A</small></button><button class="move down" data-move="back" aria-label="Назад">▼<small>S</small></button><button class="move right" data-move="right" aria-label="Вправо">▶<small>D</small></button></div><span class="movelabel">Перемещение</span></div>
+<div class="inventory" aria-label="Предмет в руке"><div class="slot"><span id="heldIcon">✋</span></div><div><small>В РУКЕ</small><strong id="heldName">Пусто</strong><span id="heldDetail">Возьмите предмет</span></div><button id="returnBtn" class="smallbtn" disabled aria-label="Вернуть предмет">Q</button></div>
+<div class="interactions"><button id="interactBtn" class="interact" disabled><kbd>E</kbd><span>Взаимодействовать</span></button><button id="lockBtn" class="looklock" title="Управление мышью">Обзор мышью</button></div>
+</div>
+<div class="look-controls"><button id="turnLeft" aria-label="Повернуться влево">↶</button><button id="turnRight" aria-label="Повернуться вправо">↷</button></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="modal" class="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialogtop"><span id="modalEyebrow" class="sub"></span><button id="closeModal" aria-label="Закрыть">✕</button></div><h2 id="modalTitle"></h2><div id="modalContent"></div></section></div>
+<div id="startScreen" class="modal start" hidden><section class="dialog welcome"><span class="doorlabel">BIOLAB / 3D</span><h1>В лабораторию!</h1><p>Исследуйте восемь рабочих зон, берите инструменты и проводите виртуальные эксперименты.</p><div class="keys"><div><b>W A S D</b><span>Ходить</span></div><div><b>Мышь / свайп</b><span>Осмотреться</span></div><div><b>E / нажать</b><span>Взять, использовать</span></div><div><b>Q</b><span>Вернуть предмет</span></div></div><button id="startBtn" class="primary">Войти в лабораторию</button><p class="fineprint">Учебные модели без живых культур и реальных реактивов.</p></section></div>
+<div id="noGL" class="modal" hidden><section class="dialog"><h2>3D-графика недоступна</h2><p>Для режима от первого лица необходим браузер с поддержкой WebGL. Вы можете продолжить в обычном практикуме.</p><a class="primary" href="./">Открыть практикум</a></section></div>
+</main>
+<script src="walk-graphics.js?v=11.0"></script><script src="walk-assays.js"></script><script src="walk.js"></script>
+</body></html>
